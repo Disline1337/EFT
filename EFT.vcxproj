@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{eee75bd8-d5ec-4a24-b0a2-de5943b9bf89}</ProjectGuid>
+    <RootNamespace>EFT</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0.22621.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>ClangCL</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IntDir>$(ShortProjectName)\$(Platform)\$(Configuration)\obj\</IntDir>
+    <IncludePath>$(ProjectDir);$(ProjectDir)Dependencies\;$(IncludePath)</IncludePath>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IntDir>$(ShortProjectName)\$(Platform)\$(Configuration)\obj\</IntDir>
+    <IncludePath>$(ProjectDir);$(IncludePath)</IncludePath>
+    <ExternalIncludePath>$(ExternalIncludePath)</ExternalIncludePath>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>WIN32;NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+    </ClCompile>
+    <Link>
+      <SubSystem>Console</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;_SILENCE_CXX17_CODECVT_HEADER_DEPRECATION_WARNING;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>dxgi.lib;d2d1.lib;dcomp.lib;dwrite.lib;d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <EnableEnhancedInstructionSet>AdvancedVectorExtensions</EnableEnhancedInstructionSet>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>d3d11.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="Core\Core.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\button.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\checkbox.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\colorpicker.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\combobox.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\container.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\keybinder.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\label.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\listbox.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\multibox.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\slider.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\tabpanel.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\textbox.cpp" />
+    <ClCompile Include="Dependencies\FGUI\widgets\widgets.cpp" />
+    <ClCompile Include="dllmain.cpp" />
+    <ClCompile Include="Domain\Domain.cpp" />
+    <ClCompile Include="Features\Features.cpp" />
+    <ClCompile Include="Features\LootESP.cpp" />
+    <ClCompile Include="Features\Visuals.cpp" />
+    <ClCompile Include="Hooks\Hooks.cpp" />
+    <ClCompile Include="Hooks\engine\vmthook.cpp" />
+    <ClCompile Include="Logger\Logger.cpp" />
+    <ClCompile Include="Features\Aimbot.cpp" />
+    <ClCompile Include="Memory\Memory.cpp" />
+    <ClCompile Include="Render\Render.cpp" />
+    <ClCompile Include="SDK\EFT\structs.cpp" />
+    <ClCompile Include="SDK\Unity.cpp" />
+    <ClCompile Include="Utils\Utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Core\Core.hpp" />
+    <ClInclude Include="Dependencies\FGUI\dependencies\external\json.hpp" />
+    <ClInclude Include="Dependencies\FGUI\FGUI.hpp" />
+    <ClInclude Include="Dependencies\FGUI\internal\aliases.hpp" />
+    <ClInclude Include="Dependencies\FGUI\internal\definitions.hpp" />
+    <ClInclude Include="Dependencies\FGUI\internal\helpers.hpp" />
+    <ClInclude Include="Dependencies\FGUI\misc\builder.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\button.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\checkbox.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\colorpicker.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\combobox.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\container.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\keybinder.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\label.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\listbox.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\multibox.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\slider.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\tabpanel.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\textbox.hpp" />
+    <ClInclude Include="Dependencies\FGUI\widgets\widgets.hpp" />
+    <ClInclude Include="Domain\Domain.hpp" />
+    <ClInclude Include="Domain\Mono.hpp" />
+    <ClInclude Include="Features\Features.hpp" />
+    <ClInclude Include="Global.h" />
+    <ClInclude Include="Hooks\Hooks.hpp" />
+    <ClInclude Include="Hooks\engine\vmthook.h" />
+    <ClInclude Include="Logger\Logger.hpp" />
+    <ClInclude Include="Memory\Memory.hpp" />
+    <ClInclude Include="Menu\fgui\FInput.hpp" />
+    <ClInclude Include="Menu\fgui\FRenderer.hpp" />
+    <ClInclude Include="Menu\ui.hpp" />
+    <ClInclude Include="Offsets\Offsets.h" />
+    <ClInclude Include="Render\Render.hpp" />
+    <ClInclude Include="SDK\Color4.h" />
+    <ClInclude Include="SDK\EFT\structs.hpp" />
+    <ClInclude Include="SDK\Matrix4x4.h" />
+    <ClInclude Include="SDK\Unity.hpp" />
+    <ClInclude Include="SDK\Vector.h" />
+    <ClInclude Include="Utils\Utils.hpp" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
