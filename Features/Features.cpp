@@ -181,7 +181,12 @@ void CFeatures::loop()
 		Memory::Write<float>(hand_stamina + 0x48, maxStamina);
 	}
 
-	if (plusminus::ui::get_bool("loot"))
+	if (plusminus::ui::get_bool("containers"))
+	{
+		ContainerESP(reinterpret_cast<uint64_t>(m_LocalGameWorld));
+	}
+
+	if (plusminus::ui::get_bool("dropped"))
 	{
 		LootESP(reinterpret_cast<uint64_t>(m_LocalGameWorld));
 	}

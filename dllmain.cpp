@@ -7,7 +7,9 @@
 
 bool start()
 {
+#ifdef _DEBUG
 	if (!CLogger::Init()) return false;
+#endif
 	if (!Unity::Init()) return false;
 	if (!CDomain::Attach()) return false;
 	CDomain::Dump();

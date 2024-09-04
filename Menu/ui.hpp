@@ -230,10 +230,14 @@ namespace plusminus::ui
 		wrapper::checkbox("name", Vector2(0, 0), Tabs::Visual, false, true);
 		wrapper::checkbox("distance", Vector2(0, 0), Tabs::Visual, false, true);
 		wrapper::checkbox("skeleton", Vector2(0, 0), Tabs::Visual, false, true);
+		wrapper::checkbox("weapon", Vector2(0, 0), Tabs::Visual, false, true);
 		wrapper::slider("max distance", {}, 350.f, 50.f, 350.f, Tabs::Visual);
 
 		wrapper::reset_height();
-		wrapper::checkbox("loot", { 160, 0 }, Tabs::Visual);
+		wrapper::label("Loot", { 200, 0 }, Tabs::Visual);
+		wrapper::checkbox("containers", { 200, 0 }, Tabs::Visual, false, true);
+		wrapper::checkbox("dropped", { 200, 0 }, Tabs::Visual, false, true);
+		wrapper::slider("item distance", { 200, 0 }, 50.f, 25.f, 300.f, Tabs::Visual);
 
 		wrapper::reset_height();
 
@@ -268,7 +272,7 @@ namespace plusminus::ui
 
 		// == Misc == \\
 
-		wrapper::label("Weapon", {}, Tabs::Misc);
+		//wrapper::label("Weapon", {}, Tabs::Misc);
 		wrapper::checkbox("adjust stamina", {}, Tabs::Misc);
 
 		//wrapper::currentY += 10;

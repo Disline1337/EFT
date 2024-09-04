@@ -96,7 +96,7 @@
     <ClCompile Include="Render\Render.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
-    <ClCompile Include="Features\LootESP.cpp">
+    <ClCompile Include="Features\ItemESP.cpp">
       <Filter>Исходные файлы</Filter>
     </ClCompile>
   </ItemGroup>

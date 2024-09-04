@@ -11,11 +11,6 @@ constexpr uintptr_t MaximumUserAddress = 0x00007FFFFFFFFFFF;
 
 class Memory
 {
-	static bool IsValidPtr(uint64_t address)
-	{
-		return (address && sizeof(address)) ? true : false;
-	}
-
 	static std::uintptr_t ToAddress(const void* pointer)
 	{
 		return reinterpret_cast<std::uintptr_t>(pointer);

@@ -559,7 +559,7 @@ struct Player
         if (!time_class)
             return;
 
-        Memory::Write<uintptr_t>(time_class + 0x20, (time / 24.f) * 1000000000000);
+        Memory::Write<uintptr_t>(time_class + 0x20, (time / 24.f) * 1000000000000.f);
     };
 
 

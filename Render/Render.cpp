@@ -125,7 +125,7 @@ Vector2 CRender::get_text_size(std::wstring text, float sz) {
 
 
 void CRender::gradient_rect(Vector2 pos, Vector2 size, const Color4 color, const Color4 color_2, bool horizontal) {
-	D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES linearGradientBrushProperties = {};
+	D2D1_LINEAR_GRADIENT_BRUSH_PROPERTIES linearGradientBrushProperties;
 	ID2D1GradientStopCollection* pGradientStops = NULL;
 	ID2D1LinearGradientBrush* m_pLinearGradientBrush;
 

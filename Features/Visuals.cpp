@@ -108,11 +108,17 @@ void CFeatures::visuals(Player* player)
 	if (plusminus::ui::get_bool("distance"))
 	{
 		const auto strDistance = std::to_wstring(static_cast<int>(player->GetDistance())).append(L"m");
-		CRender::text({ HeadPos.x, FootPos.y + 10.f }, plusminus::ui::get_color("distance"), 10.f, true, true, strDistance);
+		CRender::text({ HeadPos.x, FootPos.y + 18.f }, plusminus::ui::get_color("distance"), 10.f, true, true, strDistance);
 	}
 
 	if (plusminus::ui::get_bool("skeleton"))
 	{
 		DrawSkeleton(player, plusminus::ui::get_color("skeleton"));
+	}
+
+	if (plusminus::ui::get_bool("weapon"))
+	{
+		const auto weapon_str = player->GetProceduralWeaponAnimation()->GetWeaponName();
+		CRender::text({HeadPos.x, FootPos.y + 5.f}, plusminus::ui::get_color("weapon"), 11.f, true, true, weapon_str);
 	}
 }
