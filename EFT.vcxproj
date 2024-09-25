@@ -164,6 +164,7 @@
     <ClCompile Include="Domain\Domain.cpp" />
     <ClCompile Include="Features\Features.cpp" />
     <ClCompile Include="Features\ItemESP.cpp" />
+    <ClCompile Include="Features\Misc.cpp" />
     <ClCompile Include="Features\Visuals.cpp" />
     <ClCompile Include="Hooks\Hooks.cpp" />
     <ClCompile Include="Hooks\engine\vmthook.cpp" />

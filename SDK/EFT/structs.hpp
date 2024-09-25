@@ -20,7 +20,7 @@ struct Component
 struct Camera : public Component
 {
     Vector3 WorldToScreenPoint(Vector3* WorldPos);
-    Vector3 WorldToScreen(Vector3 WorldPos);
+    Vector2 WorldToScreen(Vector3 WorldPos);
 };
 
 class UnityString
@@ -316,7 +316,7 @@ enum BodyParts : int32_t
 //class HealthController
 //{
 //public:
-//    char pad_0000[0x50];
+//    char pad_0000[0x68];
 //    HealthBody* m_HealthBody;
 //};
 
@@ -534,13 +534,6 @@ public:
     //}
 };
 
-//stamina, oxygen, handsstamina
-struct ValueManager
-{
-    FIELD_PAD(0x48);
-    float current;
-};
-
 struct Player
 {
 
@@ -619,7 +612,7 @@ struct Player
     bool IsBot();
 
     Vector3 GetHumanBonePosition3D(HumanBoneType type);
-    Vector3 GetHumanBonePosition(HumanBoneType type);
+    Vector2 GetHumanBonePosition(HumanBoneType type);
 
     Transform* GetBoneTransform(int32_t index);
 
@@ -627,7 +620,7 @@ struct Player
     Transform* GetFireportTransform(PlayerBoneType type);
 
     Vector3 GetBonePosition3D(PlayerBoneType type);
-    Vector3 GetBonePosition(PlayerBoneType type);
+    Vector2 GetBonePosition(PlayerBoneType type);
 
     Vector3 GetCameraPosition();
 

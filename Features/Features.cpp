@@ -5,6 +5,15 @@
 #include "SDK/Unity.hpp"
 #include "SDK/EFT/structs.hpp"
 
+struct ESPInfo
+{
+	Player* player;
+	std::wstring name;
+	std::wstring weapon;
+	uint32_t price;
+	Vector2 boundbox;
+};
+
 static Player* GetLocalPlayer(LocalGameWorld* m_LocalGameWorld)
 {
 	List<Player>* online_users = m_LocalGameWorld->RegisteredPlayers();
@@ -122,6 +131,7 @@ void CFeatures::loop()
 	playercountstr.append(std::to_wstring(playerCount));
 	CRender::text(Vector2(10, 10), Color4(155, 155, 255), 12.f, false, true, playercountstr);
 
+
 	for (int i = 0; i < playerCount; i++)
 	{
 		Player* player = playerList->entries[i];
@@ -136,27 +146,27 @@ void CFeatures::loop()
 
 		auto FootPos3D = player->GetHumanBonePosition(HumanBoneType::ROOT);
 
-		if (FootPos3D.Zero())
+		if (FootPos3D.zero())
 			continue;
 
 		auto FootPos = player->GetHumanBonePosition(HumanBoneType::ROOT);
 
-		if (FootPos.Zero())
+		if (FootPos.zero())
 			continue;
 
 		auto HeadPos = player->GetHumanBonePosition(HumanBoneType::HEAD);
 
-		if (HeadPos.Zero())
+		if (HeadPos.zero())
 			continue;
-
-		update_target(CameraPosition, player);
 
 		if (plusminus::ui::get_bool("aimbot"))
 		{
 			if (GetAsyncKeyState(plusminus::ui::get_keybind("aimbot key")))
 			{
 				aimbot();
+				update_target(player);
 			}
+			else target_player = nullptr;
 		}
 
 		if (plusminus::ui::get_bool("players"))
@@ -165,29 +175,29 @@ void CFeatures::loop()
 		}
 	}
 
+	//temporary, move it to cpp file for misc functions
 	if (plusminus::ui::get_bool("adjust stamina"))
 	{
-		const auto physical = local_player->GetPhysical();
-		const auto body_stamina = Memory::Read<uintptr_t>(reinterpret_cast<uintptr_t>(physical) + 0x38);
-		const auto hand_stamina = Memory::Read<uintptr_t>(reinterpret_cast<uintptr_t>(physical) + 0x40);
-		static float maxStamina = 110;
+		adjust_stamina();
+	}
 
-		const auto temp = Memory::Read<float>(body_stamina + 0x48);
-		const auto temp2 = Memory::Read<float>(body_stamina + 0x48);
-		const auto current_stamina = (temp + temp2) / 2.f;
-		maxStamina = max(current_stamina, maxStamina);
+	if (plusminus::ui::get_bool("no sway"))
+	{
+		no_sway();
+	}
 
-		Memory::Write<float>(body_stamina + 0x48, maxStamina);
-		Memory::Write<float>(hand_stamina + 0x48, maxStamina);
+	if (plusminus::ui::get_bool("containers") || plusminus::ui::get_bool("dropped"))
+	{
+		UpdateLoot(reinterpret_cast<uint64_t>(m_LocalGameWorld));
 	}
 
 	if (plusminus::ui::get_bool("containers"))
 	{
-		ContainerESP(reinterpret_cast<uint64_t>(m_LocalGameWorld));
+		ContainerESP();
 	}
 
 	if (plusminus::ui::get_bool("dropped"))
 	{
-		LootESP(reinterpret_cast<uint64_t>(m_LocalGameWorld));
+		LootESP();
 	}
 }

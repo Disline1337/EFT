@@ -19,6 +19,11 @@ namespace Offsets
 		inline uintptr_t get_position_Inj = 0x999E80;
 	}
 
+	namespace GClass2430
+	{
+		inline uintptr_t dictionary_1;
+	}
+
 	namespace PlayerBones
 	{
 		inline uintptr_t BodyTransform;

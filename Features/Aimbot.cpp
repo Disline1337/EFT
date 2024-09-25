@@ -40,68 +40,32 @@ static PlayerBoneType GetPlayerBone()
 	return PlayerBoneType::Head;
 }
 
-double GetCrossDistance(double x1, double y1, double x2, double y2)
+void CFeatures::update_target(Player* player)
 {
-	return sqrtf(powf((float)(x1 - x2), (float)(2)) + powf((float)(y1 - y2), (float)2));
-}
+	const auto bone_pos = player->GetBonePosition3D(GetPlayerBone());
+	const auto transformed = Core::m_Camera->WorldToScreen(bone_pos);
 
-Player* GetClosestPlayerToCrossHair(Vector3 playerPos, float& maxDistance, Player* entity)
-{
-	if (entity)
+	if (transformed.zero())
+		return;
+
+	const float length = Global::screen_center.distance(transformed);
+	if (length < plusminus::ui::get_float("aimbot fov"))
 	{
-		float crossDistance = GetCrossDistance(playerPos.x, playerPos.y, Global::screen_center.x, Global::screen_center.y);
-
-		if (crossDistance < maxDistance)
+		if (!target_player)
+			target_player = player;
+		else
 		{
-			const auto aimbot_fov = plusminus::ui::get_float("aimbot fov");
-			if (playerPos.x <= (Global::screen_center.x + aimbot_fov) &&
-				playerPos.x >= (Global::screen_center.x - aimbot_fov) &&
-				playerPos.y <= (Global::screen_center.y + aimbot_fov) &&
-				playerPos.y >= (Global::screen_center.y - aimbot_fov))
-			{
-				maxDistance = crossDistance;
-
-				return entity;
-			}
-
-			return nullptr;
+			const auto target_pos = target_player->GetBonePosition3D(GetPlayerBone());
+			const auto target_transformed = Core::m_Camera->WorldToScreen(target_pos);
+			if (target_transformed.zero())
+				return;
+			if (length < Global::screen_center.distance(target_transformed))
+				target_player = player;
 		}
 	}
-
-	return nullptr;
-}
-
-Player* GetPlayerByFOV(Vector3 CameraPosition, Player* PlayerEntity, float& max)
-{
-	if (!PlayerEntity)
-		return nullptr;
-
-	if (CameraPosition.Zero())
-		return nullptr;
-
-	auto BonePos = PlayerEntity->GetBonePosition(GetPlayerBone());
-
-	if (BonePos.Zero())
-		return nullptr;
-
-	auto ClosestPlayer = GetClosestPlayerToCrossHair(BonePos, max, PlayerEntity);
-
-	if (ClosestPlayer)
-		return ClosestPlayer;
-
-	return nullptr;
-}
-
-
-void CFeatures::update_target(Vector3 playerPos, Player* player)
-{
-	auto fl = plusminus::ui::get_float("aimbot fov");
-	target_player = GetPlayerByFOV(playerPos, player, fl);
 }
 
 constexpr auto m_pi = std::numbers::pi_v<float>;
-//constexpr auto m_radip = 57.295779513082f;
-
 
 #define RAD2DEG(x) ((float)(x) * (float)(180.f / m_pi))
 #define DEG2RAD(x) ((float)(x) * (float)(m_pi / 180.f))
@@ -151,7 +115,7 @@ void CFeatures::aimbot()
 
 	Vector2 aimAngle = CalcAngle(FireportPos, HeadPos3D);
 
-	if (aimAngle.Zero())
+	if (aimAngle.zero())
 		return;
 
 	aimAngle.normalize();

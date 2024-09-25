@@ -68,7 +68,7 @@ Transform* Component::GetComponentTransform()
 //	const static auto set_aspect_fn = reinterpret_cast<void(__fastcall*)(void*, float)>(procedure);//UnityEngine.Camera::set_aspect
 //	return set_aspect_fn(this, value);
 //}
-Vector3 Camera::WorldToScreen(Vector3 WorldPos)
+Vector2 Camera::WorldToScreen(Vector3 WorldPos)
 {
 	if (!Core::m_FPSCamera)
 		return { };
@@ -91,14 +91,14 @@ Vector3 Camera::WorldToScreen(Vector3 WorldPos)
 	auto x = right.Dot(WorldPos) + ViewMatrix[0][3];
 	auto y = up.Dot(WorldPos) + ViewMatrix[1][3];
 
-	Vector3 ScreenPos = { };
+	Vector2 ScreenPos = { };
 
 	ScreenPos.x = (Unity::displayWidth / 2) * (1.f + x / w);
 	ScreenPos.y = (Unity::displayHeight / 2) * (1.f - y / w);
-	ScreenPos.z = 0.0f;
 
 	return ScreenPos;
 }
+
 Vector3 Camera::WorldToScreenPoint(Vector3* WorldPos)
 {
 	Vector3 ScreenPos = Vector3();
@@ -226,20 +226,20 @@ Vector3 Player::GetHumanBonePosition3D(HumanBoneType type)
 	return bonePos;
 }
 
-Vector3 Player::GetHumanBonePosition(HumanBoneType type)
+Vector2 Player::GetHumanBonePosition(HumanBoneType type)
 {
-	Vector3 bonePos = Vector3();
+	Vector3 bonePos = { };
 
 	auto boneTransform = this->GetBoneTransform(type);
 
 	if (!boneTransform)
-		return bonePos;
+		return { };
 
 	boneTransform->Position(&bonePos);
 
-	Vector3 bonePos2d = Core::m_Camera->WorldToScreen(bonePos);
+	Vector2 bonePos2d = Core::m_Camera->WorldToScreen(bonePos);
 
-	if (bonePos2d.Zero())
+	if (bonePos2d.zero())
 		return {};
 
 	return bonePos2d;
@@ -267,7 +267,7 @@ Vector3 Player::GetBonePosition3D(PlayerBoneType type)
 	return bonePos;
 }
 
-Vector3 Player::GetBonePosition(PlayerBoneType type)
+Vector2 Player::GetBonePosition(PlayerBoneType type)
 {
 	Vector3 bonePos = Vector3();
 
@@ -278,9 +278,9 @@ Vector3 Player::GetBonePosition(PlayerBoneType type)
 	else
 		this->GetPlayerBones()->GetBoneByType(type)->Original()->Position(&bonePos);
 
-	Vector3 bonePos2d = Core::m_Camera->WorldToScreen(bonePos);
+	Vector2 bonePos2d = Core::m_Camera->WorldToScreen(bonePos);
 
-	if (bonePos2d.Zero())
+	if (bonePos2d.zero())
 		return {};
 
 	return bonePos2d;

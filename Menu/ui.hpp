@@ -237,8 +237,8 @@ namespace plusminus::ui
 		wrapper::label("Loot", { 200, 0 }, Tabs::Visual);
 		wrapper::checkbox("containers", { 200, 0 }, Tabs::Visual, false, true);
 		wrapper::checkbox("dropped", { 200, 0 }, Tabs::Visual, false, true);
-		wrapper::slider("item distance", { 200, 0 }, 50.f, 25.f, 300.f, Tabs::Visual);
-
+		wrapper::color_picker("quest item", {200,0}, Tabs::Visual);
+		wrapper::slider("item distance", { 200, 0 }, 50.f, 10.f, 300.f, Tabs::Visual);
 		wrapper::reset_height();
 
 		// == Combat == \\
@@ -250,30 +250,13 @@ namespace plusminus::ui
 		wrapper::checkbox("draw fov", {}, Tabs::Combat, false, true);
 		//wrapper::currentY += 10;
 
-		//wrapper::slider(("recoil %"), Vector2(0, 0.0f), 100.0f, 0.0f, 100.0f, Tabs::Combat);
-		//wrapper::slider(("spread %"), Vector2(0, 0), 100.0f, 0.0f, 100.0f, Tabs::Combat);
-		//wrapper::currentY -= 10;
-		//wrapper::checkbox(("no sway"), Vector2(0, 0), Tabs::Combat);
-		//wrapper::checkbox(("big bullets"), Vector2(0, 0), Tabs::Combat);
-		//wrapper::checkbox(("fast bullets"), Vector2(0, 0), Tabs::Combat);
-		//wrapper::checkbox(("insta eoka"), Vector2(0, 0), Tabs::Combat);
-		//wrapper::checkbox(("automatic"), Vector2(0, 0), Tabs::Combat);
-		//wrapper::checkbox(("draw targeting fov"), Vector2(0.0f, 0.0f), Tabs::Combat);
-		//wrapper::reset_height();
-		//wrapper::checkbox(("psilent"), Vector2(140.0f, 0), Tabs::Combat);
-		//wrapper::checkbox(("always heli weakspot"), Vector2(140.0f, 0), Tabs::Combat);
-		//wrapper::combobox(("hitbox override"), { ("none"), ("body"), ("head"), ("random (all)"), ("random (main)") }, Vector2(140.0f, 0), Tabs::Combat);
-		//wrapper::checkbox(("manipulator"), Vector2(140.0f, 0), Tabs::Combat, true, false);
-		//wrapper::checkbox(("autoshoot"), Vector2(140.0f, 0), Tabs::Combat);
-		//wrapper::checkbox(("pierce"), Vector2(140.0f, 0), Tabs::Combat);
-		//wrapper::slider(("targeting fov"), Vector2(140.0f, 10.0f), 300.0f, 30.0f, 300.0f, Tabs::Combat);
-
 		wrapper::reset_height();
 
 		// == Misc == \\
 
 		//wrapper::label("Weapon", {}, Tabs::Misc);
 		wrapper::checkbox("adjust stamina", {}, Tabs::Misc);
+		wrapper::checkbox("no sway", {}, Tabs::Misc);
 
 		//wrapper::currentY += 10;
 		//wrapper::slider(("camera fov"), Vector2(0, 0.0f), 90.0f, 30.0f, 160.0f, Tabs::Misc);
@@ -289,15 +272,15 @@ namespace plusminus::ui
 		//wrapper::checkbox(("spider"), Vector2(160.0f, 0), Tabs::Misc);
 		//wrapper::combobox(("crosshair"), { ("none"), ("plusminus"), ("evilcheats"), ("circle") }, Vector2(160.0f, 0), Tabs::Misc);
 		//
-		//wrapper::textbox(("config name"), Vector2(410.0f, 0), Tabs::Misc, ("default"));
-/*		wrapper::button(("Save Config"), [&]() {
+		wrapper::textbox(("config name"), Vector2(180, 0), Tabs::Misc, ("default"));
+		wrapper::button(("Save Config"), [&]() {
 			if (!get_text(("config name")).empty())
-				vars::Container->SaveToFile(settings::data_dir + ("\\") + get_text(("config name")) + (".cfg"));
-		}, Vector2(455.0f, 0), Tabs::Misc);*/
-		//wrapper::button(("Load Config"), [&]() {
-		//	if (!get_text(("config name")).empty())
-		//		vars::Container->LoadFromFile(settings::data_dir + ("\\") + get_text(("config name")) + (".cfg"));
-		//}, Vector2(455.0f, 0), Tabs::Misc);
+				vars::Container->SaveToFile(("C:\\senko\\configs\\") + get_text(("config name")) + (".cfg"));
+		}, Vector2(200, 0), Tabs::Misc);
+		wrapper::button(("Load Config"), [&]() {
+			if (!get_text(("config name")).empty())
+				vars::Container->LoadFromFile(("C:\\senko\\configs\\") + get_text(("config name")) + (".cfg"));
+		}, Vector2(200, 0), Tabs::Misc);
 
 		//wrapper::button(("Panic"), [&]() {
 		//	settings::panic = true;

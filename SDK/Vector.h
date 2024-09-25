@@ -21,9 +21,9 @@ public:
 		return Vector2(x + v, y + v);
 	}
 
-	float distance(Vector2 b)
+	float distance(Vector2 b) const
 	{
-		return sqrt(pow(b.x - x, 2) + pow(b.y - y, 2));
+		return sqrtf(powf(b.x - x, 2) + powf(b.y - y, 2));
 	}
 
 	inline Vector2 operator-(float v) const
@@ -81,9 +81,21 @@ public:
 		return Vector2(x / v.x, y / v.y);
 	}
 
-	inline bool Zero()
+	inline bool zero() const
 	{
-		return x == 0 && y == 0;
+		return x == 0.f && y == 0.f;
+	}
+
+	bool Near(const Vector2& other, const float radius) const
+	{
+		const float dx = other.x - this->x;
+		const float dy = other.y - this->y;
+
+		const float sqr_distance = dx * dx + dy * dy;
+
+		const float sqr_radius = radius * radius;
+
+		return sqr_distance <= sqr_radius;
 	}
 
 	Vector2 normalize()
@@ -113,6 +125,19 @@ public:
 	float length() const
 	{
 		return (float)sqrt(length_sqr());
+	}
+
+	bool Near(const Vector3& other, const float radius) const
+	{
+		const float dx = other.x - this->x;
+		const float dy = other.y - this->y;
+		const float dz = other.z - this->z;
+
+		const float sqr_distance = dx * dx + dy * dy + dz * dz;
+
+		const float sqr_radius = radius * radius;
+
+		return sqr_distance <= sqr_radius;
 	}
 
 	inline Vector3()
@@ -159,18 +184,17 @@ public:
 
 	inline Vector3 operator/(float v) const
 	{
-		return Vector3(x / v, y / v, z / v)
-			;
+		return { x / v, y / v, z / v };
 	}
 
 	inline Vector3 operator*(const Vector3& V) const
 	{
-		return Vector3(x * V.x, y * V.y, z * V.z);
+		return { x * V.x, y * V.y, z * V.z };
 	}
 
 	inline Vector3 operator/(const Vector3& V) const
 	{
-		return Vector3(x / V.x, y / V.y, z / V.z);
+		return { x / V.x, y / V.y, z / V.z };
 	}
 
 	inline Vector3& operator+=(const Vector3& v)
@@ -181,12 +205,12 @@ public:
 
 	inline Vector3 operator-(const Vector3& v) const
 	{
-		return Vector3(x - v.x, y - v.y, z - v.z);
+		return { x - v.x, y - v.y, z - v.z };
 	}
 
 	inline Vector3 operator+(const Vector3& v) const
 	{
-		return Vector3(x + v.x, y + v.y, z + v.z);
+		return { x + v.x, y + v.y, z + v.z };
 	}
 
 	inline Vector3& operator/=(float v)

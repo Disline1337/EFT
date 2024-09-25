@@ -30,7 +30,6 @@ void CHooks::Setup(IDXGISwapChain* swapChain)
 using namespace Global::Render;
 
 HRESULT CHooks::present_hook(IDXGISwapChain* swapChain, UINT syncInterval, UINT flags) {
-	static Vector2 text_size = { 0, 0 };
 	if (!Device) {
 		swapChain->GetDevice(__uuidof(Device), reinterpret_cast<PVOID*>(&Device));
 		Device->GetImmediateContext(&ImmediateContext);
@@ -50,9 +49,6 @@ HRESULT CHooks::present_hook(IDXGISwapChain* swapChain, UINT syncInterval, UINT 
 	Global::screen_size = { ViewPort.Width, ViewPort.Height };
 	Global::screen_center = { ViewPort.Width / 2.0f, ViewPort.Height / 2.0f };
 
-	//if (GetAsyncKeyState(VK_INSERT) & 1)
-	//	settings::menu = !settings::menu;
-
 	if (CRender::new_frame(swapChain)) {
 		if (!plusminus::ui::init)
 			plusminus::ui::OnSetupDevice();
@@ -66,7 +62,6 @@ HRESULT CHooks::present_hook(IDXGISwapChain* swapChain, UINT syncInterval, UINT 
 
 		CRender::end_frame();
 	}
-
 	return present_original(swapChain, syncInterval, flags);
 }
 

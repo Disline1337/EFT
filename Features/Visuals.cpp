@@ -4,14 +4,14 @@
 
 void DrawBone(Player* player, HumanBoneType startBone, HumanBoneType endBone, Color4 color)
 {
-	Vector3 startPos = player->GetHumanBonePosition(startBone);
+	Vector2 startPos = player->GetHumanBonePosition(startBone);
 
-	if (startPos.Zero())
+	if (startPos.zero())
 		return;
 
-	Vector3 endPos = player->GetHumanBonePosition(endBone);
+	Vector2 endPos = player->GetHumanBonePosition(endBone);
 
-	if (endPos.Zero())
+	if (endPos.zero())
 		return;
 
 	CRender::line({ startPos.x, startPos.y }, { endPos.x, endPos.y }, color, false, 0.8f);
@@ -39,22 +39,21 @@ void DrawSkeleton(Player* player, Color4 color)
 	DrawBone(player, HumanBoneType::L_KNEE, HumanBoneType::L_FOOT, color);
 }
 
-
 void CFeatures::visuals(Player* player)
 {
 	auto FootPos3D = player->GetHumanBonePosition(HumanBoneType::ROOT);
 
-	if (FootPos3D.Zero())
+	if (FootPos3D.zero())
 		return;
 
 	auto FootPos = player->GetHumanBonePosition(HumanBoneType::ROOT);
 
-	if (FootPos.Zero())
+	if (FootPos.zero())
 		return;
 
 	auto HeadPos = player->GetHumanBonePosition(HumanBoneType::HEAD);
 
-	if (HeadPos.Zero())
+	if (HeadPos.zero())
 		return;
 
 	auto BoxColor = plusminus::ui::get_color("box");
