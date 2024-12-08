@@ -21,13 +21,13 @@ void CFeatures::adjust_stamina()
 
 void CFeatures::no_sway()
 {
-	const auto physical = local_player->GetPhysical();
+	const auto pwa = local_player->GetProceduralWeaponAnimation();
 
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x280, Vector3(0.f, 0.f, 0.f));
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x28C, Vector3(0.f, 0.f, 0.f));
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::AimSwayMax, Vector3(0.f, 0.f, 0.f)); // AimSwayMax
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::AimSwayMin, Vector3(0.f, 0.f, 0.f)); // AimSwayMin
 
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x2A4, 0.1f);
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x2A8, Vector3(0.f, 0.f, 0.f));
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x394, 0.1f);
-	Memory::Write(reinterpret_cast<uint64_t>(physical) + 0x3DC, 0.1f);
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::_aimSwayStrength, 0.1f); // _aimSwayStrength
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::_aimSwayDirection, Vector3(0.f, 0.f, 0.f)); // _aimSwayDirection
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::_swayStrength, 0.1f); // _swayStrength
+	Memory::Write(reinterpret_cast<uint64_t>(pwa) + Offsets::ProceduralWeaponAnimation::_swayFactor, 0.1f); // _swayFactor
 }

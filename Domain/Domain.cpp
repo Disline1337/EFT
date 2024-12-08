@@ -79,6 +79,13 @@ void CDomain::Dump()
 		Offsets::ProceduralWeaponAnimation::FirearmController = ProceduralWeaponAnimation->GetFieldOffsetByName("_firearmController");
 		Offsets::ProceduralWeaponAnimation::shotDirection = ProceduralWeaponAnimation->GetFieldOffsetByName("_shotDirection");
 		Offsets::ProceduralWeaponAnimation::Shootingg = ProceduralWeaponAnimation->GetFieldOffsetByName("Shootingg");
+
+		Offsets::ProceduralWeaponAnimation::AimSwayMax = ProceduralWeaponAnimation->GetFieldOffsetByName("AimSwayMax");
+		Offsets::ProceduralWeaponAnimation::AimSwayMin = ProceduralWeaponAnimation->GetFieldOffsetByName("AimSwayMin");
+		Offsets::ProceduralWeaponAnimation::_aimSwayStrength = ProceduralWeaponAnimation->GetFieldOffsetByName("_aimSwayStrength");
+		Offsets::ProceduralWeaponAnimation::_aimSwayDirection = ProceduralWeaponAnimation->GetFieldOffsetByName("_aimSwayDirection");
+		Offsets::ProceduralWeaponAnimation::_swayStrength = ProceduralWeaponAnimation->GetFieldOffsetByName("_swayStrength");
+		Offsets::ProceduralWeaponAnimation::_swayFactor = ProceduralWeaponAnimation->GetFieldOffsetByName("_swayFactor");
 	}
 
 	if (const auto GameWorld = AssemblyCSharp->GetClassFromName("EFT", "GameWorld"))

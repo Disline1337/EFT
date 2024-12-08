@@ -12,8 +12,11 @@ bool start()
 #endif
 	if (!Unity::Init()) return false;
 	if (!CDomain::Attach()) return false;
+
 	CDomain::Dump();
+
 	CHooks::Setup(Unity::GetD3D11SwapChain()->GetSwapChain());
+
 	return true;
 }
 

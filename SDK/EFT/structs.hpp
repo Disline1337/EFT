@@ -372,7 +372,8 @@ public:
 class MovementContext
 {
 public:
-    char pad_0000[0x254];
+    //char pad_0000[0x254];
+    char pad_0000[0x274];
     Vector2 movementDirection;
     Vector2 rotation;
     Vector2 previousRotation;
@@ -508,14 +509,14 @@ public:
         return Memory::Read<PlayerSpring*>((uintptr_t)this + 0x18); //HandsContainer
     }
 
-    BallisticsCalculator* get_ballistics()
-    {
-        if (!reinterpret_cast<uintptr_t>(this))
-            return {};
+    //BallisticsCalculator* get_ballistics()
+    //{
+    //    if (!reinterpret_cast<uintptr_t>(this))
+    //        return {};
 
-        uintptr_t fire_arm_controller = Memory::Read<uintptr_t>((uintptr_t)this + Offsets::ProceduralWeaponAnimation::FirearmController);
-        return  Memory::Read<BallisticsCalculator*>(fire_arm_controller + 0x108); //ISharedBallisticsCalculator
-    }
+    //    uintptr_t fire_arm_controller = Memory::Read<uintptr_t>((uintptr_t)this + Offsets::ProceduralWeaponAnimation::FirearmController);
+    //    return  Memory::Read<BallisticsCalculator*>(fire_arm_controller + 0x108); //ISharedBallisticsCalculator
+    //}
 
     __forceinline std::wstring GetWeaponName() {
         uint64_t weaponId = Memory::ReadChain<uint64_t>((uintptr_t)this,

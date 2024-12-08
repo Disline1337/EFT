@@ -15,13 +15,12 @@ CHooks::tResizeBuffers CHooks::resize_original = nullptr;
 
 void CHooks::Setup(IDXGISwapChain* swapChain)
 {
-	auto present = new VMTHook();
+	const auto present = new VMTHook();
 	present->Initialize(swapChain);
 	present->CreateHook(reinterpret_cast<PVOID>(present_hook), 8);
 	present_original = present->GetFunctionPtr<tPresentScene>(8);
 
-
-	auto resize = new VMTHook();
+	const auto resize = new VMTHook();
 	resize->Initialize(swapChain);
 	resize->CreateHook(reinterpret_cast<PVOID>(resize_hook), 13);
 	resize_original = resize->GetFunctionPtr<tResizeBuffers>(13);
@@ -62,6 +61,7 @@ HRESULT CHooks::present_hook(IDXGISwapChain* swapChain, UINT syncInterval, UINT 
 
 		CRender::end_frame();
 	}
+
 	return present_original(swapChain, syncInterval, flags);
 }
 

@@ -237,7 +237,6 @@ namespace plusminus::ui
 		wrapper::label("Loot", { 200, 0 }, Tabs::Visual);
 		wrapper::checkbox("containers", { 200, 0 }, Tabs::Visual, false, true);
 		wrapper::checkbox("dropped", { 200, 0 }, Tabs::Visual, false, true);
-		wrapper::color_picker("quest item", {200,0}, Tabs::Visual);
 		wrapper::slider("item distance", { 200, 0 }, 50.f, 10.f, 300.f, Tabs::Visual);
 		wrapper::reset_height();
 

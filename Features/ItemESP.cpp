@@ -6,32 +6,32 @@
 Vector3 GetObjectLocation(uint64_t interactive)
 {
 	if (!Memory::IsAddressValid(interactive))
-		return Vector3();
+		return {};
 
 	const auto base_object = Memory::Read<uint64_t>(interactive + 0x10);
 
 	if (!Memory::IsAddressValid(base_object))
-		return Vector3();
+		return {};
 
 	const auto game_object = Memory::Read<uint64_t>(base_object + 0x30);
 
 	if (!Memory::IsAddressValid(game_object))
-		return Vector3();
+		return {};
 
 	const auto object_class = Memory::Read<uint64_t>(game_object + 0x30);
 
 	if (!Memory::IsAddressValid(object_class))
-		return Vector3();
+		return {};
 
 	auto transform = Memory::Read<uint64_t>(object_class + 0x8);
 
 	if (!Memory::IsAddressValid(transform))
-		return Vector3();
+		return {};
 
 	Transform* containerTransform = *reinterpret_cast<Transform**>(uintptr_t(transform) + 0x28);
 
 	if (!Memory::IsAddressValid(containerTransform))
-		return Vector3();
+		return {};
 
 	Vector3 containerLocation = Vector3();
 	containerTransform->Position(&containerLocation);
@@ -82,7 +82,7 @@ std::vector<Item> itemInWorld;
 
 void CFeatures::UpdateLoot(uint64_t m_GameWorld)
 {
-	const auto unity_list = Memory::Read<uintptr_t>(m_GameWorld + 0xC8);
+	const auto unity_list = Memory::Read<uintptr_t>(m_GameWorld + 0x100);
 
 	if (!Memory::IsAddressValid(unity_list) || !unity_list)
 		return;
@@ -93,26 +93,26 @@ void CFeatures::UpdateLoot(uint64_t m_GameWorld)
 
 	for (unsigned int i = 0; i < LootCount; i++)
 	{
-		auto lootObject = Memory::Read<uintptr_t>(LootArray + (i * 0x8) + 0x20);
+		auto lootObject = Memory::Read<uintptr_t>(LootArray + (i * 0x8) + 0x20); // object
 
 		if (!Memory::IsAddressValid(lootObject) || !lootObject)
 			continue;
 
-		uintptr_t lootProfile = Memory::Read<uintptr_t>(lootObject + 0x10);
+		uintptr_t lootProfile = Memory::Read<uintptr_t>(lootObject + 0x10); // WorldInteractiveObject (?)
 
 		if (!Memory::IsAddressValid(lootProfile) || !lootProfile)
 			continue;
 
-		uintptr_t LootableContainer = Memory::Read<uintptr_t>(lootProfile + 0x28);
+		uintptr_t LootableContainer = Memory::Read<uintptr_t>(lootProfile + 0x28); // EFT.Interactive.LootableContainer
 
 		if (!Memory::IsAddressValid(LootableContainer) || !LootableContainer)
 			continue;
 
-		uintptr_t lootInteractItem = Memory::Read<uintptr_t>(LootableContainer + 0xB0);
+		uintptr_t InteractedPlayer = Memory::Read<uintptr_t>(LootableContainer + 0x78); // iplayer_0
 
-		uintptr_t ItemOwner = Memory::Read<uintptr_t>(LootableContainer + 0x120);//EFT.Interactive.LootableContainer->ItemOwner 0x108
+		uintptr_t lootInteractItem = Memory::Read<uintptr_t>(LootableContainer + (InteractedPlayer == 0 ? 0xB0 : 0xB8)); ////EFT.Interactive.LootableContainer-><InteractingPlayer>
 
-		if (!Memory::IsAddressValid(ItemOwner) || !ItemOwner)
+		if (InteractedPlayer == 0)
 		{
 			uintptr_t lootItemTemplate = Memory::Read<uintptr_t>(lootInteractItem + 0x40);
 
@@ -150,12 +150,18 @@ void CFeatures::UpdateLoot(uint64_t m_GameWorld)
 		if (lootInteractItem != 0)
 			continue;
 
-		uintptr_t lootContainer = Memory::Read<uintptr_t>(ItemOwner + 0xC0);
+		uintptr_t ItemOwner = Memory::Read<uintptr_t>(LootableContainer + 0x128);//EFT.Interactive.LootableContainer->ItemOwner 0x108
+
+		if (!Memory::IsAddressValid(ItemOwner) || !ItemOwner)
+			continue;
+
+		uintptr_t lootContainer = Memory::Read<uintptr_t>(ItemOwner + 0xB8); // TraderControllerClass->item_0 
 
 		if (!Memory::IsAddressValid(lootContainer) || !lootContainer)
 			continue;
 
-		uintptr_t lootGrids = Memory::Read<uintptr_t>(lootContainer + 0x70);
+		// StashGridClass Array
+		uintptr_t lootGrids = Memory::Read<uintptr_t>(lootContainer + 0x78); // lootcontaineritemclass (Compounditem)-> Grids
 
 		if (!Memory::IsAddressValid(lootGrids) || !lootGrids)
 			continue;
@@ -170,12 +176,12 @@ void CFeatures::UpdateLoot(uint64_t m_GameWorld)
 		if (containterDistance > plusminus::ui::get_float("item distance"))
 			continue;
 
-		uintptr_t lootGrid = Memory::Read<uintptr_t>(lootGrids + 0x20);
+		uintptr_t lootGrid = Memory::Read<uintptr_t>(lootGrids + 0x20); // Grid
 
 		if (!Memory::IsAddressValid(lootGrid) || !lootGrid)
 			continue;
 
-		uintptr_t lootDict = Memory::Read<uintptr_t>(lootGrid + 0x40);
+		uintptr_t lootDict = Memory::Read<uintptr_t>(lootGrid + 0x30); //0x40
 
 		if (!Memory::IsAddressValid(lootDict) || !lootDict)
 			continue;
@@ -222,7 +228,8 @@ void CFeatures::UpdateLoot(uint64_t m_GameWorld)
 		}
 	}
 
-	std::ranges::sort(itemsInContainers, [](const ItemInContainer& first, const ItemInContainer& second) { return first.position.x < second.position.x; });
+	std::ranges::sort(itemsInContainers, 
+		[](const ItemInContainer& first, const ItemInContainer& second) { return first.position.x < second.position.x; });
 }
 
 void CFeatures::ContainerESP()

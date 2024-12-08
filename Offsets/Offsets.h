@@ -87,6 +87,12 @@ namespace Offsets
 		inline uintptr_t shotDirection;
 		inline uintptr_t Shootingg;
 
+		inline uintptr_t AimSwayMax;
+		inline uintptr_t AimSwayMin;
+		inline uintptr_t _aimSwayStrength;
+		inline uintptr_t _aimSwayDirection;
+		inline uintptr_t _swayStrength;
+		inline uintptr_t _swayFactor;
 	}
 
 	namespace ShotEffector
